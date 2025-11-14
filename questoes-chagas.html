@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questões Clínicas - Doença de Chagas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .case-description {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid #e9ecef;
+            line-height: 1.8;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 15px 0;
+        }
+
+        .options {
+            margin-top: 20px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+            transform: translateX(5px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 1em;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 30px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .result {
+            display: none;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .result.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .result.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .explanation {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .explanation h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .explanation p {
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        .score-board {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .score-board h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .score-board p {
+            font-size: 1.3em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .question-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🦠 Questões de Casos Clínicos</h1>
+            <p>Doença de Chagas - Trypanosoma cruzi</p>
+        </div>
+
+        <div class="content">
+            <!-- Questão 1 -->
+            <div class="question-card" data-question="1">
+                <span class="question-number">Questão 1</span>
+                <div class="case-description">
+                    <strong>Caso Clínico:</strong> Paciente de 8 anos, procedente de área rural do interior de Minas Gerais, apresenta-se ao pronto-socorro com edema bipalpebral unilateral, de coloração róseo-violácea, elástico e indolor, com duração de 5 dias. Ao exame físico, observa-se congestão conjuntival e linfonodomegalia pré-auricular ipsilateral. A mãe relata que a criança dormia em casa de pau-a-pique. Exame parasitológico de sangue periférico revela presença de tripomastigotas.
+                </div>
+                <p class="question-text">Qual é o diagnóstico mais provável e qual o sinal clínico característico apresentado?</p>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1a" value="a">
+                        <label for="q1a">a) Doença de Chagas fase aguda com Chagoma de inoculação</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1b" value="b">
+                        <label for="q1b">b) Doença de Chagas fase aguda com Sinal de Romaña</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1c" value="c">
+                        <label for="q1c">c) Conjuntivite bacteriana com linfadenite reacional</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1d" value="d">
+                        <label for="q1d">d) Leishmaniose cutânea com comprometimento ocular</label>
+                    </div>
+                </div>
+                <div class="result"></div>
+                <div class="explanation">
+                    <h4>📚 Explicação:</h4>
+                    <p>O <strong>Sinal de Romaña</strong> é característico da fase aguda da Doença de Chagas quando o T. cruzi penetra pela conjuntiva. Caracteriza-se por: edema bipalpebral unilateral, elástico e indolor; coloração róseo-violácea das pálpebras; congestão e edema conjuntival; e linfadenite-satélite (linfonodos pré-auriculares aumentados). A presença de tripomastigotas no sangue periférico confirma a fase aguda da doença.</p>
+                </div>
+            </div>
+
+            <!-- Questão 2 -->
+            <div class="question-card" data-question="2">
+                <span class="question-number">Questão 2</span>
+                <div class="case-description">
+                    <strong>Caso Clínico:</strong> Homem de 45 anos, natural de área endêmica para Doença de Chagas, procura atendimento médico com queixas de dispneia aos esforços, edema de membros inferiores e palpitações há 3 meses. Relata ter recebido diagnóstico de Doença de Chagas há 15 anos, mas nunca apresentou sintomas até o momento. Ao exame físico: turgência jugular patológica, hepatomegalia e edema de MMII +++/4+. ECG mostra bloqueio completo de ramo direito e hemibloqueio anterior esquerdo. Ecocardiograma revela cardiomegalia com fração de ejeção de 35%.
+                </div>
+                <p class="question-text">Qual a fase e forma clínica da Doença de Chagas apresentada pelo paciente?</p>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2a" value="a">
+                        <label for="q2a">a) Fase aguda sintomática</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2b" value="b">
+                        <label for="q2b">b) Fase crônica indeterminada</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2c" value="c">
+                        <label for="q2c">c) Fase crônica determinada - forma cardíaca</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2d" value="d">
+                        <label for="q2d">d) Fase crônica determinada - forma digestiva</label>
+                    </div>
+                </div>
+                <div class="result"></div>
+                <div class="explanation">
+                    <h4>📚 Explicação:</h4>
+                    <p>O paciente apresenta <strong>fase crônica determinada - forma cardíaca</strong> da Doença de Chagas. O quadro clínico de insuficiência cardíaca congestiva (dispneia, edema de MMII, hepatomegalia), associado a arritmias (bloqueios de condução no ECG) e cardiomegalia com disfunção ventricular são característicos da cardiopatia chagásica crônica (CCC). A evolução de 15 anos desde o diagnóstico e o período assintomático prévio são compatíveis com a progressão da forma indeterminada para a forma cardíaca.</p>
+                </div>
+            </div>
+
+            <!-- Questão 3 -->
+            <div class="question-card" data-question="3">
+                <span class="question-number">Questão 3</span>
+                <div class="case-description">
+                    <strong>Caso Clínico:</strong> Paciente masculino, 52 anos, procedente de zona rural, com história de Doença de Chagas diagnosticada há 20 anos, procura atendimento com queixa de disfagia progressiva para sólidos há 6 meses, associada a odinofagia, pirose e episódios de regurgitação. Nega dispneia ou palpitações. Exame físico sem alterações cardiovasculares. Radiografia contrastada de esôfago mostra dilatação importante do órgão com retenção de contraste.
+                </div>
+                <p class="question-text">Qual a complicação digestiva da Doença de Chagas apresentada e qual a faixa etária mais acometida?</p>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3a" value="a">
+                        <label for="q3a">a) Megacólon, mais frequente entre 30-60 anos</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3b" value="b">
+                        <label for="q3b">b) Megaesôfago, mais frequente entre 20-40 anos</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3c" value="c">
+                        <label for="q3c">c) Megacólon, mais frequente entre 20-40 anos</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3d" value="d">
+                        <label for="q3d">d) Megaesôfago, mais frequente em crianças menores de 10 anos</label>
+                    </div>
+                </div>
+                <div class="result"></div>
+                <div class="explanation">
+                    <h4>📚 Explicação:</h4>
+                    <p>O paciente apresenta <strong>megaesôfago</strong>, caracterizado por disfagia progressiva, odinofagia, pirose e regurgitação. Segundo o material, o megaesôfago pode surgir em qualquer idade, sendo observada a maioria dos casos entre <strong>20 e 40 anos</strong>, aparecendo mais no sexo masculino. A dilatação esofágica ocorre devido à destruição dos plexos nervosos intramurais pelo T. cruzi, levando a alterações morfológicas e funcionais importantes.</p>
+                </div>
+            </div>
+
+            <!-- Questão 4 -->
+            <div class="question-card" data-question="4">
+                <span class="question-number">Questão 4</span>
+                <div class="case-description">
+                    <strong>Caso Clínico:</strong> Lactente de 2 meses é levado à consulta de puericultura. Durante a anamnese, a mãe relata ser portadora de Doença de Chagas diagnosticada há 5 anos. A criança nasceu de parto normal, a termo, sem intercorrências. Ao exame físico, apresenta hepatoesplenomegalia discreta. Solicitado exame parasitológico de sangue periférico que evidencia presença de tripomastigotas. Sorologia para Chagas: IgM reagente e IgG reagente.
+                </div>
+                <p class="question-text">Qual o mecanismo de transmissão mais provável neste caso e qual exame confirma o diagnóstico na fase aguda?</p>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4a" value="a">
+                        <label for="q4a">a) Transmissão vetorial; confirmação por sorologia IgG</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4b" value="b">
+                        <label for="q4b">b) Transmissão congênita; confirmação por microscopia com detecção de tripomastigotas</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4c" value="c">
+                        <label for="q4c">c) Transmissão oral; confirmação por xenodiagnóstico</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4d" value="d">
+                        <label for="q4d">d) Transmissão por amamentação; confirmação por PCR</label>
+                    </div>
+                </div>
+                <div class="result"></div>
+                <div class="explanation">
+                    <h4>📚 Explicação:</h4>
+                    <p>O caso sugere <strong>transmissão congênita</strong>, que ocorre quando existem ninhos de amastigotas na placenta, liberando tripomastigotas que chegam à circulação fetal. Na fase aguda ou infecção congênita, o diagnóstico é confirmado por <strong>microscopia com detecção de tripomastigotas sanguíneos</strong> em exame fresco, gota espessa ou esfregaço corado. A presença de IgM elevado sugere infecção recente, mas não fecha o diagnóstico sozinho. A detecção direta do parasito é o método confirmatório na fase aguda.</p>
+                </div>
+            </div>
+
+            <!-- Questão 5 -->
+            <div class="question-card" data-question="5">
+                <span class="question-number">Questão 5</span>
+                <div class="case-description">
+                    <strong>Caso Clínico:</strong> Paciente de 38 anos, sexo masculino, com diagnóstico de Doença de Chagas há 12 anos, em acompanhamento ambulatorial regular. Nega sintomas cardiovasculares ou digestivos. Exame físico sem alterações. ECG normal. Ecocardiograma sem alterações estruturais ou funcionais. Radiografia de tórax com área cardíaca normal. Sorologia para Chagas: IgG reagente com títulos elevados. Parasitemia não detectável.
+                </div>
+                <p class="question-text">Qual a classificação da fase da doença deste paciente e qual a possível evolução?</p>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5a" value="a">
+                        <label for="q5a">a) Fase aguda assintomática; evolução para cura espontânea</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5b" value="b">
+                        <label for="q5b">b) Fase crônica indeterminada; pode evoluir para forma cardíaca/digestiva de forma insidiosa</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5c" value="c">
+                        <label for="q5c">c) Fase crônica determinada assintomática; não há risco de progressão</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5d" value="d">
+                        <label for="q5d">d) Fase de latência; evolução obrigatória para forma cardíaca</label>
+                    </div>
+                </div>
+                <div class="result"></div>
+                <div class="explanation">
+                    <h4>📚 Explicação:</h4>
+                    <p>O paciente encontra-se na <strong>fase crônica indeterminada</strong>, que é a forma mais comum da doença. Caracteriza-se pela ausência de sinais e sintomas, com sorologia IgG positiva e parasitemia não detectável. Segundo o material, a evolução para a fase cardíaca e/ou digestiva ocorre de forma insidiosa, e o paciente pode viver 10 a 30 anos sem saber da progressão da doença. Pode haver evolução rápida para a fase determinada em alguns casos, por isso o acompanhamento regular é fundamental.</p>
+                </div>
+            </div>
+
+            <!-- Questão 6 -->
+            <div class="question-card" data-question="6">
+                <span class="question-number">Questão 6</span>
+                <div class="case-description">
+                    <strong>Caso Clínico:</strong> Homem de 55 anos, portador de Doença de Chagas há 25 anos, procura atendimento com queixa de constipação intestinal progressiva há 2 anos, com evacuações a cada 7-10 dias, associada a distensão abdominal importante e desconforto. Nega sintomas cardíacos ou esofágicos. Ao exame físico: abdome globoso, distendido, timpânico, com fezes palpáveis em fossa ilíaca esquerda. Enema opaco revela dilatação importante do cólon sigmoide e reto.
+                </div>
+                <p class="question-text">Qual a complicação apresentada e quais são as principais complicações que podem levar ao óbito?</p>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6a" value="a">
+                        <label for="q6a">a) Megaesôfago; complicações: aspiração e pneumonia</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6b" value="b">
+                        <label for="q6b">b) Megacólon; complicações: obstrução intestinal e perfuração</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6c" value="c">
+                        <label for="q6c">c) Megacólon; complicações: hemorragia digestiva e fístulas</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6d" value="d">
+                        <label for="q6d">d) Megaesôfago; complicações: obstrução e isquemia intestinal</label>
+                    </div>
+                </div>
+                <div class="result"></div>
+                <div class="explanation">
+                    <h4>📚 Explicação:</h4>
+                    <p>O paciente apresenta <strong>megacólon</strong>, caracterizado por constipação crônica grave e dilatação dos cólons. Segundo o material, o megacólon é mais frequente em adultos entre 30 e 60 anos e mais em homens do que em mulheres. As principais complicações que podem levar à morte são a <strong>obstrução intestinal e a perfuração</strong>. A dilatação ocorre devido à destruição dos plexos nervosos intramurais (plexo de Auerbach e Meissner) pelo T. cruzi.</p>
+                </div>
+            </div>
+
+            <!-- Questão 7 -->
+            <div class="question-card" data-question="7">
+                <span class="question-number">Questão 7</span>
+                <div class="case-description">
+                    <strong>Caso Clínico:</strong> Paciente de 28 anos, previamente hígido, é internado em UTI após episódio de síncope. Relata que há 3 semanas participou de festa junina em área rural onde consumiu caldo de cana. Há 10 dias iniciou febre, mialgia e astenia. Ao exame: febril (38,5°C), taquicárdico, hepatoesplenomegalia. ECG mostra taquicardia sinusal e alterações de repolarização ventricular. Exame parasitológico direto: presença de tripomastigotas. Sorologia: IgM reagente.
+                </div>
+                <p class="question-text">Qual o mecanismo de transmissão mais provável e qual a principal complicação cardíaca na fase aguda?</p>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7a" value="a">
+                        <label for="q7a">a) Transmissão vetorial; complicação: insuficiência cardíaca crônica</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7b" value="b">
+                        <label for="q7b">b) Transmissão oral; complicação: miocardite aguda</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7c" value="c">
+                        <label for="q7c">c) Transmissão por transfusão; complicação: arritmias crônicas</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7d" value="d">
+                        <label for="q7d">d) Transmissão vetorial; complicação: aneurisma de ponta</label>
+                    </div>
+                </div>
+                <div class="result"></div>
+                <div class="explanation">
+                    <h4>📚 Explicação:</h4>
+                    <p>O caso sugere <strong>transmissão oral</strong> através do consumo de caldo de cana contaminado com fezes ou urina de triatomíneos. A transmissão oral pode ocorrer pela ingestão de alimentos contaminados, com penetração pela mucosa da boca íntegra ou lesada. Na fase aguda, o coração pode ser lesado por ninhos de amastigotas nas células musculares, e quando ocorre o rompimento desses ninhos, surge a <strong>miocardite aguda</strong>, que pode ser grave e levar a complicações como arritmias, insuficiência cardíaca aguda e até morte súbita.</p>
+                </div>
+            </div>
+
+            <!-- Questão 8 -->
+            <div class="question-card" data-question="8">
+                <span class="question-number">Questão 8</span>
+                <div class="case-description">
+                    <strong>Caso Clínico:</strong> Paciente de 62 anos, com Doença de Chagas diagnosticada há 30 anos, em acompanhamento cardiológico. Apresenta dispneia aos mínimos esforços e ortopneia. Ecocardiograma mostra cardiomegalia importante, fração de ejeção de 28%, dilatação de câmaras cardíacas e imagem sugestiva de trombo em ápice de ventrículo esquerdo. Holter 24h evidencia extrassístoles ventriculares frequentes e episódios de taquicardia ventricular não sustentada.
+                </div>
+                <p class="question-text">Quais as principais alterações fisiopatológicas que explicam o quadro clínico deste paciente?</p>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8a" value="a">
+                        <label for="q8a">a) Hipertrofia miocárdica concêntrica e fibrose endocárdica</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8b" value="b">
+                        <label for="q8b">b) Diminuição da massa muscular por destruição, arritmias por lesões no ápice ventricular e formação de trombos</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8c" value="c">
+                        <label for="q8c">c) Estenose valvar mitral e aórtica com regurgitação</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8d" value="d">
+                        <label for="q8d">d) Pericardite constritiva e tamponamento cardíaco</label>
+                    </div>
+                </div>
+                <div class="result"></div>
+                <div class="explanation">
+                    <h4>📚 Explicação:</h4>
+                    <p>Na forma cardíaca da Doença de Chagas, o fato clínico principal é a insuficiência cardíaca congestiva devido à <strong>diminuição da massa muscular que se encontra destruída</strong> e substituída por fibrose. Ocorrem <strong>arritmias devido a lesões no ápice dos ventrículos</strong>, onde há pobreza de células musculares. Há também formação de <strong>trombos cardíacos</strong>, especialmente no ápice ventricular, que podem ocasionar fenômenos tromboembólicos e morte súbita. O coração apresenta cardiomegalia, hipertrofia das paredes e dilatação das câmaras.</p>
+                </div>
+            </div>
+
+            <button class="submit-btn" onclick="checkAnswers()">Verificar Respostas</button>
+
+            <div class="score-board" id="scoreBoard">
+                <h2>🎯 Resultado Final</h2>
+                <p id="scoreText"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const correctAnswers = {
+            q1: 'b',
+            q2: 'c',
+            q3: 'b',
+            q4: 'b',
+            q5: 'b',
+            q6: 'b',
+            q7: 'b',
+            q8: 'b'
+        };
+
+        function checkAnswers() {
+            let score = 0;
+            let totalQuestions = Object.keys(correctAnswers).length;
+            let allAnswered = true;
+
+            for (let question in correctAnswers) {
+                const selectedOption = document.querySelector(`input[name="${question}"]:checked`);
+                const questionCard = document.querySelector(`[data-question="${question.slice(1)}"]`);
+                const resultDiv = questionCard.querySelector('.result');
+                const explanationDiv = questionCard.querySelector('.explanation');
+
+                if (!selectedOption) {
+                    allAnswered = false;
+                    resultDiv.style.display = 'block';
+                    resultDiv.className = 'result incorrect';
+                    resultDiv.textContent = '⚠️ Por favor, selecione uma resposta para esta questão.';
+                    explanationDiv.style.display = 'none';
+                    continue;
+                }
+
+                const userAnswer = selectedOption.value;
+                
+                if (userAnswer === correctAnswers[question]) {
+                    score++;
+                    resultDiv.style.display = 'block';
+                    resultDiv.className = 'result correct';
+                    resultDiv.textContent = '✅ Resposta Correta!';
+                } else {
+                    resultDiv.style.display = 'block';
+                    resultDiv.className = 'result incorrect';
+                    resultDiv.textContent = `❌ Resposta Incorreta. A resposta correta é: ${correctAnswers[question].toUpperCase()}`;
+                }
+                
+                explanationDiv.style.display = 'block';
+            }
+
+            if (allAnswered) {
+                const percentage = (score / totalQuestions * 100).toFixed(1);
+                const scoreBoard = document.getElementById('scoreBoard');
+                const scoreText = document.getElementById('scoreText');
+                
+                scoreBoard.style.display = 'block';
+                scoreText.innerHTML = `Você acertou <strong>${score}</strong> de <strong>${totalQuestions}</strong> questões<br>(${percentage}%)`;
+                
+                scoreBoard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // Permitir que o usuário mude a resposta
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const questionCard = this.closest('.question-card');
+                const resultDiv = questionCard.querySelector('.result');
+                const explanationDiv = questionCard.querySelector('.explanation');
+                
+                resultDiv.style.display = 'none';
+                explanationDiv.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
